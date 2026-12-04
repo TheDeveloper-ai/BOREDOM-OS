@@ -788,7 +788,7 @@
 
             const lockTimeEl = document.getElementById('lock-time');
             if (lockTimeEl) {
-                lockTimeEl.textContent = `${hours12}:${minutes}`;
+                lockTimeEl.textContent = `hours12:{minutes}`;
             }
 
             // Lockscreen Date
@@ -802,7 +802,7 @@
             const taskbarTimeEl = document.getElementById('taskbar-time');
             const taskbarDateEl = document.getElementById('taskbar-date');
             if (taskbarTimeEl) {
-                taskbarTimeEl.textContent = `${hours12}:${minutes} ${ampm}`;
+                taskbarTimeEl.textContent = `hours12:{minutes} ${ampm}`;
             }
             if (taskbarDateEl) {
                 taskbarDateEl.textContent = now.toLocaleDateString('en-US');
@@ -1318,7 +1318,7 @@
                 return `
                     <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'}">
                         <div class="flex items-center gap-2 mb-1 px-1">
-                            <span class="text-[11px] font-bold font-mono ${isMine ? 'text-sky-400' : 'text-neutral-300'}">${escapeHTML(msg.username || 'Guest')}</span>
+                            <span class="text-[11px] font-bold font-mono isMine?'text-sky-400':'text-neutral-300'">{escapeHTML(msg.username || 'Guest')}</span>
                             <span class="text-[10px] text-neutral-500">${timeStr}</span>
                         </div>
                         <div class="max-w-[82%] px-3.5 py-2 rounded-2xl text-xs sm:text-sm break-words ${
@@ -1379,3 +1379,4 @@
     </script>
 </body>
 </html>
+
