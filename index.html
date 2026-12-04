@@ -340,14 +340,9 @@
                         <button onclick="reloadBrowser()" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-neutral-300 hover:text-white transition" title="Reload Lessons">
                             <i class="fa-solid fa-rotate-right text-xs"></i>
                         </button>
-            <!-- 2. STUDY LIBRARY WINDOW -->
-            <div id="win-games" class="os-window rounded-2xl pointer-events-auto hidden" style="top: 6%; left: 10%; width: 82%; height: 84%; z-index: 22;">
-                <!-- Titlebar -->
-                <div onmousedown="startDrag(event, 'win-games')" class="h-11 bg-neutral-950 border-b border-white/10 px-4 flex items-center justify-between cursor-move shrink-0">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-book text-white text-sm"></i>
-                        <span class="text-xs font-semibold tracking-wider uppercase text-neutral-200">BOREDOM Study Library</span>
-                    </div>
+                        <div id="browser-url-bar" class="flex-1 px-3.5 py-1.5 rounded-xl bg-black/70 border border-white/10 text-xs font-mono text-neutral-300 truncate">
+                            https://s3.amazonaws.com/angelfern/index.html?1
+                        </div>
                         <a id="browser-external-link" href="https://s3.amazonaws.com/angelfern/index.html?1" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-neutral-300 hover:text-white transition" title="Open in New Tab">
                             <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                         </a>
@@ -360,17 +355,16 @@
                 </div>
             </div>
 
-            <!-- 2. LIBRARY WINDOW -->
+            <!-- 2. STUDY LIBRARY WINDOW -->
             <div id="win-games" class="os-window rounded-2xl pointer-events-auto hidden" style="top: 6%; left: 10%; width: 82%; height: 84%; z-index: 22;">
-            <!-- 3. VIDEO LECTURES WINDOW -->
-            <div id="win-watch" class="os-window rounded-2xl pointer-events-auto hidden" style="top: 5%; left: 8%; width: 84%; height: 85%; z-index: 23;">
-                <div onmousedown="startDrag(event, 'win-watch')" class="h-11 bg-neutral-950 border-b border-white/10 px-4 flex items-center justify-between cursor-move shrink-0">
+                <!-- Titlebar -->
+                <div onmousedown="startDrag(event, 'win-games')" class="h-11 bg-neutral-950 border-b border-white/10 px-4 flex items-center justify-between cursor-move shrink-0">
                     <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-play text-red-400 text-sm"></i>
-                        <span class="text-xs font-semibold tracking-wider uppercase text-neutral-200">BOREDOM Video Lectures</span>
+                        <i class="fa-solid fa-book text-white text-sm"></i>
+                        <span class="text-xs font-semibold tracking-wider uppercase text-neutral-200">BOREDOM Study Library</span>
                     </div>
                     <div class="flex items-center gap-1.5" onmousedown="event.stopPropagation()">
-                        <button onclick="reloadEmbed('watch-frame', 'https://meditate.calmwhiteroom.com/courses/algebra-ii/unit-10-YmY1M2Q0MjF2LjFoWEtaVi1HaWxxOQ')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-[11px] font-medium text-neutral-300 hover:text-white transition mr-1" title="Reload Video Lectures">
+                        <button onclick="reloadGames()" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-[11px] font-medium text-neutral-300 hover:text-white transition mr-1" title="Reload Library">
                             <i class="fa-solid fa-rotate-right mr-1"></i> Reload
                         </button>
                         <button onclick="minimizeApp('games')" class="w-7 h-7 rounded-lg hover:bg-white/10 flex items-center justify-center text-neutral-400 hover:text-white transition" title="Minimize">
@@ -387,6 +381,33 @@
                 <!-- EDU Viewport (Instant Load) -->
                 <div class="relative flex-1 bg-black w-full h-full">
                     <iframe id="games-frame" src="https://meditate.calmwhiteroom.com/" class="w-full h-full border-0 bg-black" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe>
+                </div>
+            </div>
+
+            <!-- 3. VIDEO LECTURES WINDOW -->
+            <div id="win-watch" class="os-window rounded-2xl pointer-events-auto hidden" style="top: 5%; left: 8%; width: 84%; height: 85%; z-index: 23;">
+                <div onmousedown="startDrag(event, 'win-watch')" class="h-11 bg-neutral-950 border-b border-white/10 px-4 flex items-center justify-between cursor-move shrink-0">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-play text-red-400 text-sm"></i>
+                        <span class="text-xs font-semibold tracking-wider uppercase text-neutral-200">BOREDOM Video Lectures</span>
+                    </div>
+                    <div class="flex items-center gap-1.5" onmousedown="event.stopPropagation()">
+                        <button onclick="reloadEmbed('watch-frame', 'https://meditate.calmwhiteroom.com/courses/algebra-ii/unit-10-YmY1M2Q0MjF2LjFoWEtaVi1HaWxxOQ')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-[11px] font-medium text-neutral-300 hover:text-white transition mr-1" title="Reload Video Lectures">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Reload
+                        </button>
+                        <button onclick="minimizeApp('watch')" class="w-7 h-7 rounded-lg hover:bg-white/10 flex items-center justify-center text-neutral-400 hover:text-white transition" title="Minimize">
+                            <i class="fa-solid fa-minus text-xs"></i>
+                        </button>
+                        <button onclick="toggleMaximize('win-watch')" class="w-7 h-7 rounded-lg hover:bg-white/10 flex items-center justify-center text-neutral-400 hover:text-white transition" title="Maximize">
+                            <i class="fa-regular fa-square text-xs"></i>
+                        </button>
+                        <button onclick="closeApp('watch')" class="w-7 h-7 rounded-lg hover:bg-red-500/80 flex items-center justify-center text-neutral-400 hover:text-white transition" title="Close">
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="relative flex-1 bg-black w-full h-full">
+                    <iframe id="watch-frame" src="https://meditate.calmwhiteroom.com/courses/algebra-ii/unit-10-YmY1M2Q0MjF2LjFoWEtaVi1HaWxxOQ" class="w-full h-full border-0 bg-black" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe>
                 </div>
             </div>
 
@@ -614,138 +635,6 @@
         </div>
 
         <!-- ========================================== -->
-        <!-- FIRST-UNLOCK WELCOME POPUP MODALS          -->
-        <!-- ========================================== -->
-        <div id="welcome-modals-overlay" class="fixed inset-0 z-40 hidden flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-md">
-            <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-2 gap-5 max-h-[88vh] overflow-y-auto">
-                
-                <!-- Popup 1: Update Logs, Details & Dates -->
-                <div class="os-glass rounded-2xl border border-white/15 shadow-2xl flex flex-col overflow-hidden">
-                    <div class="px-5 py-4 bg-neutral-950/90 border-b border-white/10 flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white">
-                                <i class="fa-solid fa-clock-rotate-left text-xs"></i>
-                            </span>
-                            <div>
-                                <h2 class="text-sm font-bold tracking-wider uppercase text-white">Update Logs & Changelog</h2>
-                                <p class="text-[11px] font-mono text-neutral-400">BOREDOM OS // Release Notes</p>
-                            </div>
-                        </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono text-emerald-400">v11.0 LIVE</span>
-                    </div>
-
-                    <div class="p-5 space-y-4 overflow-y-auto max-h-[55vh] text-xs">
-                        <!-- Log Entry 1 -->
-                        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-                            <div class="flex items-center justify-between">
-                                <span class="font-bold text-white">v11.0 — Holiday & Open Source Update</span>
-                                <span class="text-[11px] font-mono text-red-400">Dec 3, 2026</span>
-                            </div>
-                            <ul class="text-neutral-300 space-y-1 list-disc list-inside text-[11px] leading-relaxed">
-                                <li>Added <span class="text-white font-medium">Achroma</span>, <span class="text-white font-medium">Fern</span>, and <span class="text-white font-medium">Fern (old version)</span> inside Browse Lessons.</li>
-                                <li>Launched <span class="text-red-400 font-medium">Video Lectures</span>, <span class="text-emerald-400 font-medium">Audio Lectures</span>, and real-time <span class="text-sky-400 font-medium">Study Group</span> chatroom.</li>
-                                <li>Added festive Santa-hat logo, live Christmas Countdown, and Wallpaper Preferences.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Log Entry 2 -->
-                        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-                            <div class="flex items-center justify-between">
-                                <span class="font-bold text-white">v10.4 — EDU Library & Instant Embeds</span>
-                                <span class="text-[11px] font-mono text-neutral-400">Nov 24, 2026</span>
-                            </div>
-                            <ul class="text-neutral-300 space-y-1 list-disc list-inside text-[11px] leading-relaxed">
-                                <li>Removed embed loading overlays for zero-latency window launches.</li>
-                                <li>Anchored the Windows 11-inspired taskbar to the bottom dock.</li>
-                                <li>Integrated CalmWhiteRoom EDU Library with instant reload controls.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Log Entry 3 -->
-                        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-                            <div class="flex items-center justify-between">
-                                <span class="font-bold text-white">v10.0 — Void Kernel & Snowfall Engine</span>
-                                <span class="text-[11px] font-mono text-neutral-400">Nov 10, 2026</span>
-                            </div>
-                            <ul class="text-neutral-300 space-y-1 list-disc list-inside text-[11px] leading-relaxed">
-                                <li>Introduced pitch-black desktop environment with dynamic snowfall particle FX.</li>
-                                <li>Built draggable, resizable multi-window manager and Windows 11 lockscreen.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="px-5 py-3.5 bg-neutral-950/90 border-t border-white/10 flex justify-end mt-auto">
-                        <button onclick="dismissWelcomePopups()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition">
-                            Got It
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Popup 2: We Are Open Project! -->
-                <div class="os-glass rounded-2xl border border-sky-400/30 shadow-2xl flex flex-col justify-between overflow-hidden">
-                    <div>
-                        <div class="px-5 py-4 bg-gradient-to-r from-sky-950/80 via-neutral-950 to-neutral-950 border-b border-white/10 flex items-center justify-between">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400">
-                                    <i class="fa-brands fa-github text-base"></i>
-                                </span>
-                                <div>
-                                    <h2 class="text-sm font-bold tracking-wider uppercase text-white">We Are Open Project!</h2>
-                                    <p class="text-[11px] font-mono text-sky-400">Open-Source Community Release</p>
-                                </div>
-                            </div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-[10px] font-mono text-sky-300">PUBLIC REPO</span>
-                        </div>
-
-                        <div class="p-5 space-y-4">
-                            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                                <svg class="w-12 h-12 rounded-full border border-white/20 shrink-0 bg-black">
-                                    <use href="#boredom-festive-logo"/>
-                                </svg>
-                                <div>
-                                    <h3 class="text-sm font-bold text-white">Fork & Create Your Own Mirrors</h3>
-                                    <p class="text-xs text-neutral-300 mt-0.5 leading-relaxed">
-                                        BOREDOM OS is now completely open! Users and developers can freely <span class="text-white font-semibold">make mirrors</span>, customize themes, and <span class="text-white font-semibold">fork our official GitHub repository</span>.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="space-y-2">
-                                <label class="text-[11px] font-mono uppercase tracking-wider text-neutral-400">Official GitHub Repository</label>
-                                <div class="flex items-center gap-2 bg-black/80 border border-white/15 rounded-xl p-2">
-                                    <i class="fa-solid fa-code-branch text-sky-400 text-xs ml-2"></i>
-                                    <input id="github-repo-input" type="text" readonly value="https://github.com/TheDeveloper-ai/BOREDOM-OS" class="flex-1 bg-transparent text-xs font-mono text-neutral-200 focus:outline-none select-all">
-                                    <button onclick="copyRepoLink()" id="btn-copy-repo" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white transition shrink-0">
-                                        Copy URL
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-2.5 pt-1">
-                                <a href="https://github.com/TheDeveloper-ai/BOREDOM-OS" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-white text-black font-bold text-xs hover:bg-neutral-200 transition flex items-center justify-center gap-2 shadow-lg">
-                                    <i class="fa-brands fa-github text-sm"></i>
-                                    <span>Open GitHub Repo</span>
-                                </a>
-                                <a href="https://github.com/TheDeveloper-ai/BOREDOM-OS/fork" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-semibold text-xs transition flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-code-fork text-xs"></i>
-                                    <span>Fork Repository</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="px-5 py-3.5 bg-neutral-950/90 border-t border-white/10 flex items-center justify-between">
-                        <span class="text-[11px] text-neutral-400">Welcome to BOREDOM OS</span>
-                        <button onclick="dismissWelcomePopups()" class="px-4 py-2 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition">
-                            Enter Desktop
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- ========================================== -->
         <!-- START MENU POPUP                           -->
         <!-- ========================================== -->
         <div id="start-menu" class="fixed bottom-16 left-1/2 -translate-x-1/2 w-[92%] max-w-md os-glass rounded-2xl p-5 z-40 hidden transition-all duration-200 shadow-2xl">
@@ -970,41 +859,6 @@
             if (lockscreen && !isUnlocked) {
                 lockscreen.classList.add('unlocked');
                 isUnlocked = true;
-
-                if (!hasShownFirstUnlockPopups) {
-                    hasShownFirstUnlockPopups = true;
-                    const welcomeOverlay = document.getElementById('welcome-modals-overlay');
-                    if (welcomeOverlay) {
-                        welcomeOverlay.classList.remove('hidden');
-                    }
-                }
-            }
-        }
-
-        function dismissWelcomePopups() {
-            const welcomeOverlay = document.getElementById('welcome-modals-overlay');
-            if (welcomeOverlay) {
-                welcomeOverlay.classList.add('hidden');
-            }
-        }
-
-        function copyRepoLink() {
-            const repoInput = document.getElementById('github-repo-input');
-            const copyBtn = document.getElementById('btn-copy-repo');
-            if (!repoInput) return;
-
-            repoInput.select();
-            repoInput.setSelectionRange(0, 99999);
-            try {
-                document.execCommand('copy');
-                if (copyBtn) {
-                    copyBtn.textContent = 'Copied!';
-                    setTimeout(() => {
-                        copyBtn.textContent = 'Copy URL';
-                    }, 2000);
-                }
-            } catch (err) {
-                console.error('Failed to copy repository URL:', err);
             }
         }
 
